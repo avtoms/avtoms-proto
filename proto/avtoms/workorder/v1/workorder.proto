@@ -31,6 +31,7 @@ service WorkOrderService {
   rpc ListMenuItems(ListMenuItemsRequest) returns (ListMenuItemsResponse);
   rpc CreateMenuItem(CreateMenuItemRequest) returns (MenuItem);
   rpc UpdateMenuItem(UpdateMenuItemRequest) returns (MenuItem);
+  rpc UpdateMenuItemIfUnchanged(UpdateMenuItemIfUnchangedRequest) returns (MenuItem);
   rpc ListMenuPriceHistory(ListMenuPriceHistoryRequest) returns (ListMenuPriceHistoryResponse);
 
   rpc ListWorkOrders(ListWorkOrdersRequest) returns (ListWorkOrdersResponse);
@@ -46,6 +47,8 @@ service WorkOrderService {
   rpc GetProduct(GetProductRequest) returns (Product);
   rpc CreateProduct(CreateProductRequest) returns (Product);
   rpc UpdateProduct(UpdateProductRequest) returns (Product);
+  rpc CreateNewProduct(CreateProductRequest) returns (Product);
+  rpc UpdateProductIfUnchanged(UpdateProductIfUnchangedRequest) returns (Product);
   rpc AdjustVariantStock(AdjustVariantStockRequest) returns (ProductVariant);
   // Stock ledger (income/outcome) for one variant, newest first.
   rpc ListStockMovements(ListStockMovementsRequest) returns (ListStockMovementsResponse);
@@ -778,6 +781,12 @@ message UpdateProductRequest {
   string package_code = 27;
   string package_name = 28;
 }
+// Compare the reviewed snapshot under the product and variant locks before saving.
+message UpdateProductIfUnchangedRequest {
+  Product expected = 1;
+  UpdateProductRequest update = 2;
+}
+
 message AdjustVariantStockRequest {
   string variant_id = 1;
   double delta = 2;    // positive = receive stock, negative = consume/correct
@@ -2159,6 +2168,11 @@ message UpdateMenuItemRequest {
   // The full set of options after the edit. An option missing from the list is retired rather
   // than deleted, because line items already sold under it point at it.
   repeated MenuItemOption options = 12;
+}
+
+message UpdateMenuItemIfUnchangedRequest {
+  MenuItem expected = 1;
+  UpdateMenuItemRequest update = 2;
 }
 
 // MenuPriceChange is one entry in a menu item's price/cost change log.

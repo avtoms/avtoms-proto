@@ -19,95 +19,98 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	WorkOrderService_CreateWorkOrder_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/CreateWorkOrder"
-	WorkOrderService_GetWorkOrder_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/GetWorkOrder"
-	WorkOrderService_AddLineItem_FullMethodName              = "/avtoms.workorder.v1.WorkOrderService/AddLineItem"
-	WorkOrderService_UpdateLineItem_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/UpdateLineItem"
-	WorkOrderService_RemoveLineItem_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/RemoveLineItem"
-	WorkOrderService_TransitionState_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/TransitionState"
-	WorkOrderService_AssignMechanic_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/AssignMechanic"
-	WorkOrderService_AssignLineItem_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/AssignLineItem"
-	WorkOrderService_SetLineItemStatus_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/SetLineItemStatus"
-	WorkOrderService_SetOrderDiscount_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/SetOrderDiscount"
-	WorkOrderService_SetWorkOrderNotes_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/SetWorkOrderNotes"
-	WorkOrderService_SetWorkOrderOdometer_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/SetWorkOrderOdometer"
-	WorkOrderService_GetServiceBook_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/GetServiceBook"
-	WorkOrderService_StartTimer_FullMethodName               = "/avtoms.workorder.v1.WorkOrderService/StartTimer"
-	WorkOrderService_StopTimer_FullMethodName                = "/avtoms.workorder.v1.WorkOrderService/StopTimer"
-	WorkOrderService_ListMenuItems_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/ListMenuItems"
-	WorkOrderService_CreateMenuItem_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/CreateMenuItem"
-	WorkOrderService_UpdateMenuItem_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/UpdateMenuItem"
-	WorkOrderService_ListMenuPriceHistory_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/ListMenuPriceHistory"
-	WorkOrderService_ListWorkOrders_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/ListWorkOrders"
-	WorkOrderService_GetShopSettings_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/GetShopSettings"
-	WorkOrderService_UpdateShopSettings_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/UpdateShopSettings"
-	WorkOrderService_ListProducts_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/ListProducts"
-	WorkOrderService_GetProduct_FullMethodName               = "/avtoms.workorder.v1.WorkOrderService/GetProduct"
-	WorkOrderService_CreateProduct_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/CreateProduct"
-	WorkOrderService_UpdateProduct_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/UpdateProduct"
-	WorkOrderService_AdjustVariantStock_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/AdjustVariantStock"
-	WorkOrderService_ListStockMovements_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/ListStockMovements"
-	WorkOrderService_ListShopStockMovements_FullMethodName   = "/avtoms.workorder.v1.WorkOrderService/ListShopStockMovements"
-	WorkOrderService_CreateSale_FullMethodName               = "/avtoms.workorder.v1.WorkOrderService/CreateSale"
-	WorkOrderService_ListSales_FullMethodName                = "/avtoms.workorder.v1.WorkOrderService/ListSales"
-	WorkOrderService_GetSale_FullMethodName                  = "/avtoms.workorder.v1.WorkOrderService/GetSale"
-	WorkOrderService_VoidSale_FullMethodName                 = "/avtoms.workorder.v1.WorkOrderService/VoidSale"
-	WorkOrderService_SetSaleInvoice_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/SetSaleInvoice"
-	WorkOrderService_ListPropertyDefinitions_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/ListPropertyDefinitions"
-	WorkOrderService_CreatePropertyDefinition_FullMethodName = "/avtoms.workorder.v1.WorkOrderService/CreatePropertyDefinition"
-	WorkOrderService_UpdatePropertyDefinition_FullMethodName = "/avtoms.workorder.v1.WorkOrderService/UpdatePropertyDefinition"
-	WorkOrderService_DeletePropertyDefinition_FullMethodName = "/avtoms.workorder.v1.WorkOrderService/DeletePropertyDefinition"
-	WorkOrderService_ListProductTemplates_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/ListProductTemplates"
-	WorkOrderService_CreateProductTemplate_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/CreateProductTemplate"
-	WorkOrderService_UpdateProductTemplate_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/UpdateProductTemplate"
-	WorkOrderService_DeleteProductTemplate_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/DeleteProductTemplate"
-	WorkOrderService_ListCatalogTerms_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/ListCatalogTerms"
-	WorkOrderService_CreateCatalogTerm_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/CreateCatalogTerm"
-	WorkOrderService_UpdateCatalogTerm_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/UpdateCatalogTerm"
-	WorkOrderService_DeleteCatalogTerm_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/DeleteCatalogTerm"
-	WorkOrderService_ListCurrencies_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/ListCurrencies"
-	WorkOrderService_UpsertCurrency_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/UpsertCurrency"
-	WorkOrderService_ListCurrencyRateHistory_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/ListCurrencyRateHistory"
-	WorkOrderService_SetShopCurrencyRate_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/SetShopCurrencyRate"
-	WorkOrderService_ListContragents_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ListContragents"
-	WorkOrderService_CreateContragent_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/CreateContragent"
-	WorkOrderService_UpdateContragent_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/UpdateContragent"
-	WorkOrderService_DeleteContragent_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/DeleteContragent"
-	WorkOrderService_ListBankAccounts_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/ListBankAccounts"
-	WorkOrderService_CreateBankAccount_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/CreateBankAccount"
-	WorkOrderService_UpdateBankAccount_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/UpdateBankAccount"
-	WorkOrderService_DeleteBankAccount_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/DeleteBankAccount"
-	WorkOrderService_ListContragentBalances_FullMethodName   = "/avtoms.workorder.v1.WorkOrderService/ListContragentBalances"
-	WorkOrderService_ListContragentLedger_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/ListContragentLedger"
-	WorkOrderService_RecordContragentEntry_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/RecordContragentEntry"
-	WorkOrderService_DeleteContragentEntry_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/DeleteContragentEntry"
-	WorkOrderService_ListCustomerBalances_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/ListCustomerBalances"
-	WorkOrderService_ListCustomerLedger_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/ListCustomerLedger"
-	WorkOrderService_RecordCustomerEntry_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/RecordCustomerEntry"
-	WorkOrderService_DeleteCustomerEntry_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/DeleteCustomerEntry"
-	WorkOrderService_ListAppointments_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/ListAppointments"
-	WorkOrderService_CreateAppointment_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/CreateAppointment"
-	WorkOrderService_SetAppointmentState_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/SetAppointmentState"
-	WorkOrderService_GetAuditLog_FullMethodName              = "/avtoms.workorder.v1.WorkOrderService/GetAuditLog"
-	WorkOrderService_ListServiceReminders_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/ListServiceReminders"
-	WorkOrderService_CreateServiceReminder_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/CreateServiceReminder"
-	WorkOrderService_SetServiceReminderState_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/SetServiceReminderState"
-	WorkOrderService_ListDueReminders_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/ListDueReminders"
-	WorkOrderService_MarkReminderNotified_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/MarkReminderNotified"
-	WorkOrderService_ListDueAppointments_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/ListDueAppointments"
-	WorkOrderService_MarkAppointmentReminded_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/MarkAppointmentReminded"
-	WorkOrderService_ListShopExpenses_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/ListShopExpenses"
-	WorkOrderService_CreateShopExpense_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/CreateShopExpense"
-	WorkOrderService_DeleteShopExpense_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/DeleteShopExpense"
-	WorkOrderService_PurgeDemoData_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/PurgeDemoData"
-	WorkOrderService_GetProfitAndLoss_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/GetProfitAndLoss"
-	WorkOrderService_GetStatistics_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/GetStatistics"
-	WorkOrderService_ListWarranties_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/ListWarranties"
-	WorkOrderService_CreateWarranty_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/CreateWarranty"
-	WorkOrderService_VoidWarranty_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/VoidWarranty"
-	WorkOrderService_CreateApprovalLink_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/CreateApprovalLink"
-	WorkOrderService_ResolveApproval_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ResolveApproval"
-	WorkOrderService_DecideApproval_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/DecideApproval"
+	WorkOrderService_CreateWorkOrder_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/CreateWorkOrder"
+	WorkOrderService_GetWorkOrder_FullMethodName              = "/avtoms.workorder.v1.WorkOrderService/GetWorkOrder"
+	WorkOrderService_AddLineItem_FullMethodName               = "/avtoms.workorder.v1.WorkOrderService/AddLineItem"
+	WorkOrderService_UpdateLineItem_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/UpdateLineItem"
+	WorkOrderService_RemoveLineItem_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/RemoveLineItem"
+	WorkOrderService_TransitionState_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/TransitionState"
+	WorkOrderService_AssignMechanic_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/AssignMechanic"
+	WorkOrderService_AssignLineItem_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/AssignLineItem"
+	WorkOrderService_SetLineItemStatus_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/SetLineItemStatus"
+	WorkOrderService_SetOrderDiscount_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/SetOrderDiscount"
+	WorkOrderService_SetWorkOrderNotes_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/SetWorkOrderNotes"
+	WorkOrderService_SetWorkOrderOdometer_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/SetWorkOrderOdometer"
+	WorkOrderService_GetServiceBook_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/GetServiceBook"
+	WorkOrderService_StartTimer_FullMethodName                = "/avtoms.workorder.v1.WorkOrderService/StartTimer"
+	WorkOrderService_StopTimer_FullMethodName                 = "/avtoms.workorder.v1.WorkOrderService/StopTimer"
+	WorkOrderService_ListMenuItems_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/ListMenuItems"
+	WorkOrderService_CreateMenuItem_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/CreateMenuItem"
+	WorkOrderService_UpdateMenuItem_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/UpdateMenuItem"
+	WorkOrderService_UpdateMenuItemIfUnchanged_FullMethodName = "/avtoms.workorder.v1.WorkOrderService/UpdateMenuItemIfUnchanged"
+	WorkOrderService_ListMenuPriceHistory_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/ListMenuPriceHistory"
+	WorkOrderService_ListWorkOrders_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/ListWorkOrders"
+	WorkOrderService_GetShopSettings_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/GetShopSettings"
+	WorkOrderService_UpdateShopSettings_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/UpdateShopSettings"
+	WorkOrderService_ListProducts_FullMethodName              = "/avtoms.workorder.v1.WorkOrderService/ListProducts"
+	WorkOrderService_GetProduct_FullMethodName                = "/avtoms.workorder.v1.WorkOrderService/GetProduct"
+	WorkOrderService_CreateProduct_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/CreateProduct"
+	WorkOrderService_UpdateProduct_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/UpdateProduct"
+	WorkOrderService_CreateNewProduct_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/CreateNewProduct"
+	WorkOrderService_UpdateProductIfUnchanged_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/UpdateProductIfUnchanged"
+	WorkOrderService_AdjustVariantStock_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/AdjustVariantStock"
+	WorkOrderService_ListStockMovements_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/ListStockMovements"
+	WorkOrderService_ListShopStockMovements_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/ListShopStockMovements"
+	WorkOrderService_CreateSale_FullMethodName                = "/avtoms.workorder.v1.WorkOrderService/CreateSale"
+	WorkOrderService_ListSales_FullMethodName                 = "/avtoms.workorder.v1.WorkOrderService/ListSales"
+	WorkOrderService_GetSale_FullMethodName                   = "/avtoms.workorder.v1.WorkOrderService/GetSale"
+	WorkOrderService_VoidSale_FullMethodName                  = "/avtoms.workorder.v1.WorkOrderService/VoidSale"
+	WorkOrderService_SetSaleInvoice_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/SetSaleInvoice"
+	WorkOrderService_ListPropertyDefinitions_FullMethodName   = "/avtoms.workorder.v1.WorkOrderService/ListPropertyDefinitions"
+	WorkOrderService_CreatePropertyDefinition_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/CreatePropertyDefinition"
+	WorkOrderService_UpdatePropertyDefinition_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/UpdatePropertyDefinition"
+	WorkOrderService_DeletePropertyDefinition_FullMethodName  = "/avtoms.workorder.v1.WorkOrderService/DeletePropertyDefinition"
+	WorkOrderService_ListProductTemplates_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/ListProductTemplates"
+	WorkOrderService_CreateProductTemplate_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/CreateProductTemplate"
+	WorkOrderService_UpdateProductTemplate_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/UpdateProductTemplate"
+	WorkOrderService_DeleteProductTemplate_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/DeleteProductTemplate"
+	WorkOrderService_ListCatalogTerms_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ListCatalogTerms"
+	WorkOrderService_CreateCatalogTerm_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/CreateCatalogTerm"
+	WorkOrderService_UpdateCatalogTerm_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/UpdateCatalogTerm"
+	WorkOrderService_DeleteCatalogTerm_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/DeleteCatalogTerm"
+	WorkOrderService_ListCurrencies_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/ListCurrencies"
+	WorkOrderService_UpsertCurrency_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/UpsertCurrency"
+	WorkOrderService_ListCurrencyRateHistory_FullMethodName   = "/avtoms.workorder.v1.WorkOrderService/ListCurrencyRateHistory"
+	WorkOrderService_SetShopCurrencyRate_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/SetShopCurrencyRate"
+	WorkOrderService_ListContragents_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/ListContragents"
+	WorkOrderService_CreateContragent_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/CreateContragent"
+	WorkOrderService_UpdateContragent_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/UpdateContragent"
+	WorkOrderService_DeleteContragent_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/DeleteContragent"
+	WorkOrderService_ListBankAccounts_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ListBankAccounts"
+	WorkOrderService_CreateBankAccount_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/CreateBankAccount"
+	WorkOrderService_UpdateBankAccount_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/UpdateBankAccount"
+	WorkOrderService_DeleteBankAccount_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/DeleteBankAccount"
+	WorkOrderService_ListContragentBalances_FullMethodName    = "/avtoms.workorder.v1.WorkOrderService/ListContragentBalances"
+	WorkOrderService_ListContragentLedger_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/ListContragentLedger"
+	WorkOrderService_RecordContragentEntry_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/RecordContragentEntry"
+	WorkOrderService_DeleteContragentEntry_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/DeleteContragentEntry"
+	WorkOrderService_ListCustomerBalances_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/ListCustomerBalances"
+	WorkOrderService_ListCustomerLedger_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/ListCustomerLedger"
+	WorkOrderService_RecordCustomerEntry_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/RecordCustomerEntry"
+	WorkOrderService_DeleteCustomerEntry_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/DeleteCustomerEntry"
+	WorkOrderService_ListAppointments_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ListAppointments"
+	WorkOrderService_CreateAppointment_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/CreateAppointment"
+	WorkOrderService_SetAppointmentState_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/SetAppointmentState"
+	WorkOrderService_GetAuditLog_FullMethodName               = "/avtoms.workorder.v1.WorkOrderService/GetAuditLog"
+	WorkOrderService_ListServiceReminders_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/ListServiceReminders"
+	WorkOrderService_CreateServiceReminder_FullMethodName     = "/avtoms.workorder.v1.WorkOrderService/CreateServiceReminder"
+	WorkOrderService_SetServiceReminderState_FullMethodName   = "/avtoms.workorder.v1.WorkOrderService/SetServiceReminderState"
+	WorkOrderService_ListDueReminders_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ListDueReminders"
+	WorkOrderService_MarkReminderNotified_FullMethodName      = "/avtoms.workorder.v1.WorkOrderService/MarkReminderNotified"
+	WorkOrderService_ListDueAppointments_FullMethodName       = "/avtoms.workorder.v1.WorkOrderService/ListDueAppointments"
+	WorkOrderService_MarkAppointmentReminded_FullMethodName   = "/avtoms.workorder.v1.WorkOrderService/MarkAppointmentReminded"
+	WorkOrderService_ListShopExpenses_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/ListShopExpenses"
+	WorkOrderService_CreateShopExpense_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/CreateShopExpense"
+	WorkOrderService_DeleteShopExpense_FullMethodName         = "/avtoms.workorder.v1.WorkOrderService/DeleteShopExpense"
+	WorkOrderService_PurgeDemoData_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/PurgeDemoData"
+	WorkOrderService_GetProfitAndLoss_FullMethodName          = "/avtoms.workorder.v1.WorkOrderService/GetProfitAndLoss"
+	WorkOrderService_GetStatistics_FullMethodName             = "/avtoms.workorder.v1.WorkOrderService/GetStatistics"
+	WorkOrderService_ListWarranties_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/ListWarranties"
+	WorkOrderService_CreateWarranty_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/CreateWarranty"
+	WorkOrderService_VoidWarranty_FullMethodName              = "/avtoms.workorder.v1.WorkOrderService/VoidWarranty"
+	WorkOrderService_CreateApprovalLink_FullMethodName        = "/avtoms.workorder.v1.WorkOrderService/CreateApprovalLink"
+	WorkOrderService_ResolveApproval_FullMethodName           = "/avtoms.workorder.v1.WorkOrderService/ResolveApproval"
+	WorkOrderService_DecideApproval_FullMethodName            = "/avtoms.workorder.v1.WorkOrderService/DecideApproval"
 )
 
 // WorkOrderServiceClient is the client API for WorkOrderService service.
@@ -139,6 +142,7 @@ type WorkOrderServiceClient interface {
 	ListMenuItems(ctx context.Context, in *ListMenuItemsRequest, opts ...grpc.CallOption) (*ListMenuItemsResponse, error)
 	CreateMenuItem(ctx context.Context, in *CreateMenuItemRequest, opts ...grpc.CallOption) (*MenuItem, error)
 	UpdateMenuItem(ctx context.Context, in *UpdateMenuItemRequest, opts ...grpc.CallOption) (*MenuItem, error)
+	UpdateMenuItemIfUnchanged(ctx context.Context, in *UpdateMenuItemIfUnchangedRequest, opts ...grpc.CallOption) (*MenuItem, error)
 	ListMenuPriceHistory(ctx context.Context, in *ListMenuPriceHistoryRequest, opts ...grpc.CallOption) (*ListMenuPriceHistoryResponse, error)
 	ListWorkOrders(ctx context.Context, in *ListWorkOrdersRequest, opts ...grpc.CallOption) (*ListWorkOrdersResponse, error)
 	// Per-shop pricing policy (currently the negotiated-discount cap).
@@ -151,6 +155,8 @@ type WorkOrderServiceClient interface {
 	GetProduct(ctx context.Context, in *GetProductRequest, opts ...grpc.CallOption) (*Product, error)
 	CreateProduct(ctx context.Context, in *CreateProductRequest, opts ...grpc.CallOption) (*Product, error)
 	UpdateProduct(ctx context.Context, in *UpdateProductRequest, opts ...grpc.CallOption) (*Product, error)
+	CreateNewProduct(ctx context.Context, in *CreateProductRequest, opts ...grpc.CallOption) (*Product, error)
+	UpdateProductIfUnchanged(ctx context.Context, in *UpdateProductIfUnchangedRequest, opts ...grpc.CallOption) (*Product, error)
 	AdjustVariantStock(ctx context.Context, in *AdjustVariantStockRequest, opts ...grpc.CallOption) (*ProductVariant, error)
 	// Stock ledger (income/outcome) for one variant, newest first.
 	ListStockMovements(ctx context.Context, in *ListStockMovementsRequest, opts ...grpc.CallOption) (*ListStockMovementsResponse, error)
@@ -457,6 +463,16 @@ func (c *workOrderServiceClient) UpdateMenuItem(ctx context.Context, in *UpdateM
 	return out, nil
 }
 
+func (c *workOrderServiceClient) UpdateMenuItemIfUnchanged(ctx context.Context, in *UpdateMenuItemIfUnchangedRequest, opts ...grpc.CallOption) (*MenuItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MenuItem)
+	err := c.cc.Invoke(ctx, WorkOrderService_UpdateMenuItemIfUnchanged_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *workOrderServiceClient) ListMenuPriceHistory(ctx context.Context, in *ListMenuPriceHistoryRequest, opts ...grpc.CallOption) (*ListMenuPriceHistoryResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListMenuPriceHistoryResponse)
@@ -531,6 +547,26 @@ func (c *workOrderServiceClient) UpdateProduct(ctx context.Context, in *UpdatePr
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Product)
 	err := c.cc.Invoke(ctx, WorkOrderService_UpdateProduct_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workOrderServiceClient) CreateNewProduct(ctx context.Context, in *CreateProductRequest, opts ...grpc.CallOption) (*Product, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Product)
+	err := c.cc.Invoke(ctx, WorkOrderService_CreateNewProduct_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *workOrderServiceClient) UpdateProductIfUnchanged(ctx context.Context, in *UpdateProductIfUnchangedRequest, opts ...grpc.CallOption) (*Product, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Product)
+	err := c.cc.Invoke(ctx, WorkOrderService_UpdateProductIfUnchanged_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1196,6 +1232,7 @@ type WorkOrderServiceServer interface {
 	ListMenuItems(context.Context, *ListMenuItemsRequest) (*ListMenuItemsResponse, error)
 	CreateMenuItem(context.Context, *CreateMenuItemRequest) (*MenuItem, error)
 	UpdateMenuItem(context.Context, *UpdateMenuItemRequest) (*MenuItem, error)
+	UpdateMenuItemIfUnchanged(context.Context, *UpdateMenuItemIfUnchangedRequest) (*MenuItem, error)
 	ListMenuPriceHistory(context.Context, *ListMenuPriceHistoryRequest) (*ListMenuPriceHistoryResponse, error)
 	ListWorkOrders(context.Context, *ListWorkOrdersRequest) (*ListWorkOrdersResponse, error)
 	// Per-shop pricing policy (currently the negotiated-discount cap).
@@ -1208,6 +1245,8 @@ type WorkOrderServiceServer interface {
 	GetProduct(context.Context, *GetProductRequest) (*Product, error)
 	CreateProduct(context.Context, *CreateProductRequest) (*Product, error)
 	UpdateProduct(context.Context, *UpdateProductRequest) (*Product, error)
+	CreateNewProduct(context.Context, *CreateProductRequest) (*Product, error)
+	UpdateProductIfUnchanged(context.Context, *UpdateProductIfUnchangedRequest) (*Product, error)
 	AdjustVariantStock(context.Context, *AdjustVariantStockRequest) (*ProductVariant, error)
 	// Stock ledger (income/outcome) for one variant, newest first.
 	ListStockMovements(context.Context, *ListStockMovementsRequest) (*ListStockMovementsResponse, error)
@@ -1388,6 +1427,9 @@ func (UnimplementedWorkOrderServiceServer) CreateMenuItem(context.Context, *Crea
 func (UnimplementedWorkOrderServiceServer) UpdateMenuItem(context.Context, *UpdateMenuItemRequest) (*MenuItem, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateMenuItem not implemented")
 }
+func (UnimplementedWorkOrderServiceServer) UpdateMenuItemIfUnchanged(context.Context, *UpdateMenuItemIfUnchangedRequest) (*MenuItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMenuItemIfUnchanged not implemented")
+}
 func (UnimplementedWorkOrderServiceServer) ListMenuPriceHistory(context.Context, *ListMenuPriceHistoryRequest) (*ListMenuPriceHistoryResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMenuPriceHistory not implemented")
 }
@@ -1411,6 +1453,12 @@ func (UnimplementedWorkOrderServiceServer) CreateProduct(context.Context, *Creat
 }
 func (UnimplementedWorkOrderServiceServer) UpdateProduct(context.Context, *UpdateProductRequest) (*Product, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateProduct not implemented")
+}
+func (UnimplementedWorkOrderServiceServer) CreateNewProduct(context.Context, *CreateProductRequest) (*Product, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateNewProduct not implemented")
+}
+func (UnimplementedWorkOrderServiceServer) UpdateProductIfUnchanged(context.Context, *UpdateProductIfUnchangedRequest) (*Product, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateProductIfUnchanged not implemented")
 }
 func (UnimplementedWorkOrderServiceServer) AdjustVariantStock(context.Context, *AdjustVariantStockRequest) (*ProductVariant, error) {
 	return nil, status.Error(codes.Unimplemented, "method AdjustVariantStock not implemented")
@@ -1946,6 +1994,24 @@ func _WorkOrderService_UpdateMenuItem_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WorkOrderService_UpdateMenuItemIfUnchanged_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateMenuItemIfUnchangedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkOrderServiceServer).UpdateMenuItemIfUnchanged(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkOrderService_UpdateMenuItemIfUnchanged_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkOrderServiceServer).UpdateMenuItemIfUnchanged(ctx, req.(*UpdateMenuItemIfUnchangedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WorkOrderService_ListMenuPriceHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListMenuPriceHistoryRequest)
 	if err := dec(in); err != nil {
@@ -2086,6 +2152,42 @@ func _WorkOrderService_UpdateProduct_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WorkOrderServiceServer).UpdateProduct(ctx, req.(*UpdateProductRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkOrderService_CreateNewProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateProductRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkOrderServiceServer).CreateNewProduct(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkOrderService_CreateNewProduct_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkOrderServiceServer).CreateNewProduct(ctx, req.(*CreateProductRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WorkOrderService_UpdateProductIfUnchanged_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateProductIfUnchangedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WorkOrderServiceServer).UpdateProductIfUnchanged(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WorkOrderService_UpdateProductIfUnchanged_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WorkOrderServiceServer).UpdateProductIfUnchanged(ctx, req.(*UpdateProductIfUnchangedRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3304,6 +3406,10 @@ var WorkOrderService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _WorkOrderService_UpdateMenuItem_Handler,
 		},
 		{
+			MethodName: "UpdateMenuItemIfUnchanged",
+			Handler:    _WorkOrderService_UpdateMenuItemIfUnchanged_Handler,
+		},
+		{
 			MethodName: "ListMenuPriceHistory",
 			Handler:    _WorkOrderService_ListMenuPriceHistory_Handler,
 		},
@@ -3334,6 +3440,14 @@ var WorkOrderService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateProduct",
 			Handler:    _WorkOrderService_UpdateProduct_Handler,
+		},
+		{
+			MethodName: "CreateNewProduct",
+			Handler:    _WorkOrderService_CreateNewProduct_Handler,
+		},
+		{
+			MethodName: "UpdateProductIfUnchanged",
+			Handler:    _WorkOrderService_UpdateProductIfUnchanged_Handler,
 		},
 		{
 			MethodName: "AdjustVariantStock",
